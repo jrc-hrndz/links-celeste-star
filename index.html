@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINKS CELESTE STAR</title>
+<meta property="og:title" content="LINKS CELESTE STAR">
+<meta property="og:description" content="Grupos VIP de WhatsApp - Publica tu link gratis. By CELESTE STAR">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:monospace;background:#020617;color:#fff;padding:16px}
+h1{font-size:40px;line-height:.9}h1 span{color:#22d3ee}h1 b{color:#ff2d95}h1 i{color:#facc15;font-style:normal}
+.card{background:#0f172a;border:1px solid #22d3ee;border-radius:16px;padding:16px;margin:14px 0}
+.btn{background:#22d3ee;color:#000;border:0;padding:14px;border-radius:12px;font-weight:900;width:100%;font-size:16px}
+.btn2{background:#25D366;color:#fff}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;margin:6px 0 12px}
+.chip{display:inline-block;padding:9px 13px;border:1px solid #22d3ee;border-radius:999px;margin:4px}
+.chip.on{background:#22d3ee;color:#000;font-weight:900}
+.group{border:1px solid #ff2d95;border-radius:14px;padding:14px;margin:10px 0;background:#000}
+</style>
+</head>
+<body>
+<p>⭐ CELESTE STAR ⭐</p>
+<h1><span>LINKS</span><br><b>CELESTE</b> <i>STAR</i></h1>
+<p>Grupos VIP de WhatsApp - By CELESTE STAR</p>
+<div class="card"><button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">🚀 PUBLICAR MI LINK GRATIS</button><p style="text-align:center">Cualquiera puede publicar - Gratis - Sin registro</p><p id="contador" style="text-align:center"></p></div>
+<div class="card"><b>🔎 Buscar</b><br><input id="buscador" placeholder="Buscar..." oninput="render()"><div id="filtros"></div></div>
+<div id="lista"></div>
+<div class="card" id="form"><h2>🚀 PUBLICAR MI LINK</h2>
+<label>Nombre del grupo</label><input id="nombre" placeholder="Nombre">
+<label>Categoría - toca una</label><div id="cats"></div>
+<label>Link de WhatsApp</label><input id="link" placeholder="https://chat.whatsapp.com/...">
+<label>Descripción</label><textarea id="desc" placeholder="¿De qué trata?"></textarea>
+<button class="btn btn2" onclick="publicar()">✅ PUBLICAR GRUPO</button><p id="msg"></p></div>
+<p style="text-align:center">© 2026 LINKS CELESTE STAR - BY CELESTE STAR</p>
+<script>
+const CATS=['Amistad','Música','Juegos','Anime','Películas','Ventas','Deportes','Estudio','Humor','Otros'];
+let sel='Amistad',filtro='Todos';
+let grupos=JSON.parse(localStorage.getItem('celeste_groups')||'[]');
+function drawCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<span class="chip ${c==sel?'on':''}" onclick="sel='${c}';drawCats()">${c} ${c==sel?'✓':''}</span>`).join('')}
+function drawF(){let a=['Todos',...CATS];document.getElementById('filtros').innerHTML=a.map(c=>`<span class="chip ${c==filtro?'on':''}" onclick="filtro='${c}';drawF();render()">${c}</span>`).join('')}
+function render(){let q=(document.getElementById('buscador').value||'').toLowerCase();let l=grupos.filter(g=>(filtro=='Todos'||g.cat==filtro)&&(g.nombre+g.desc+g.cat).toLowerCase().includes(q));document.getElementById('contador').innerText=l.length+' grupos - '+grupos.length+' publicados';document.getElementById('lista').innerHTML=l.length?l.map(g=>`<div class="group"><b>🆕 ${g.nombre}</b> [${g.cat}]<p>${g.desc||''}</p><a href="${g.link}" target="_blank"><button class="btn btn2">UNIRSE POR WHATSAPP</button></a></div>`).join(''):`<div class="card" style="text-align:center"><h3>AÚN NO HAY GRUPOS</h3><p>SÉ LA PRIMERA EN PUBLICAR EL TUYO</p></div>`}
+function publicar(){let n=document.getElementById('nombre').value.trim(),lk=document.getElementById('link').value.trim(),d=document.getElementById('desc').value.trim();if(!n||!lk){document.getElementById('msg').innerText='⚠️ Pon nombre y link';return}if(!lk.startsWith('http'))lk='https://'+lk;grupos.unshift({nombre:n,cat:sel,link:lk,desc:d});localStorage.setItem('celeste_groups',JSON.stringify(grupos));document.getElementById('msg').innerText='✅ ¡Publicado!';render()}
+drawCats();drawF();render();
+</script>
+</body>
+</html>
