@@ -8,32 +8,52 @@
 <meta property="og:description" content="Grupos VIP de WhatsApp - Publica tu link gratis. By CELESTE STAR">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:monospace;background:#020617 url('file_00000000b8a081f5addf205ea1871c32.png') center/cover fixed
-h1{font-size:40px;line-height:.9}h1 span{color:#22d3ee}h1 b{color:#ff2d95}h1 i{color:#facc15;font-style:normal}
-.card{background:rgba(15,23,42,.92);border:1px solid #22d3ee;border-radius:16px;padding:16px;margin:14px 0}
-.btn{background:#22d3ee;color:#000;border:0;padding:14px;border-radius:12px;font-weight:900;width:100%;font-size:16px}
-.btn2{background:#25D366;color:#fff}
-input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;margin:6px 0 12px}
-.chip{display:inline-block;padding:9px 13px;border:1px solid #22d3ee;border-radius:999px;margin:4px}
-.chip.on{background:#22d3ee;color:#000;font-weight:900}
-.group{border:1px solid #ff2d95;border-radius:14px;padding:14px;margin:10px 0;background:#000}
+body{margin:0;font-family:'Courier New',monospace;background-color:#020617;background-image:url('file_00000000b8a081f5addf205ea1871c32.png');background-size:cover;background-position:center;background-attachment:fixed;color:#e2ffec;padding:16px;overflow-x:hidden}
+#matrix{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.wrap{position:relative;z-index:1}
+.top{color:#00ff88;text-shadow:0 0 10px #00ff88,0 0 20px #00ff88;letter-spacing:3px;font-weight:900;font-size:14px}
+h1{font-size:48px;line-height:.85;margin:10px 0;text-transform:uppercase}
+h1 span{color:#00ffcc;text-shadow:0 0 12px #00ffcc,0 0 30px #00ffcc,3px 3px 0 #ff2d95}
+h1 b{color:#ff2d95;text-shadow:0 0 12px #ff2d95,0 0 30px #ff2d95,3px 3px 0 #00ffcc}
+h1 i{color:#facc15;font-style:normal;text-shadow:0 0 12px #facc15,0 0 25px #facc15}
+.sub{color:#a7f3d0;text-shadow:0 0 8px #00ff88;font-size:14px;font-weight:bold}
+.card{background:rgba(2,10,20,.88);border:1px solid #00ff88;box-shadow:0 0 18px rgba(0,255,136,.35),inset 0 0 18px rgba(0,255,136,.12);border-radius:16px;padding:16px;margin:14px 0;color:#fff}
+.card b{color:#00ff88;text-shadow:0 0 8px #00ff88}
+.btn{background:#00ff88;color:#000;border:0;padding:14px;border-radius:12px;font-weight:900;width:100%;font-size:16px;box-shadow:0 0 20px #00ff88;letter-spacing:1px}
+.btn2{background:#25D366;color:#fff;box-shadow:0 0 18px #25D366}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #00ff88;background:#020617;color:#00ffcc;margin:6px 0 12px;font-family:'Courier New',monospace}
+input::placeholder,textarea::placeholder{color:#5b7a68}
+.chip{display:inline-block;padding:9px 13px;border:1px solid #00ffcc;border-radius:999px;margin:4px;color:#c8fff0;background:rgba(0,0,0,.6);text-shadow:0 0 6px #00ffcc}
+.chip.on{background:#00ff88;color:#000;font-weight:900;box-shadow:0 0 14px #00ff88;text-shadow:none}
+.group{border:1px solid #ff2d95;border-radius:14px;padding:14px;margin:10px 0;background:rgba(0,0,0,.88);color:#fff;box-shadow:0 0 14px rgba(255,45,149,.35)}
+.group b{color:#fff;text-shadow:0 0 8px #00ffcc}
+.group p{color:#d1ffe6}
+label{color:#00ffcc;text-shadow:0 0 6px #00ffcc;font-weight:bold}
+h2{color:#00ff88;text-shadow:0 0 12px #00ff88}
 </style>
 </head>
 <body>
-<p>⭐ CELESTE STAR ⭐</p>
+<canvas id="matrix"></canvas>
+<div class="wrap">
+<p class="top">⭐ [ CELESTE STAR ] ⭐ // ACCESO AUTORIZADO //</p>
 <h1><span>LINKS</span><br><b>CELESTE</b> <i>STAR</i></h1>
-<p>Grupos VIP de WhatsApp - PUBLICO - Todos ven lo de todos - By CELESTE STAR</p>
+<p class="sub">&gt; Grupos VIP de WhatsApp - PUBLICO - Todos ven lo de todos<br>&gt; By CELESTE STAR - 01001000 01000001 01000011 01001011 01000101 01010010</p>
 <div class="card"><button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">🚀 PUBLICAR MI LINK GRATIS</button><p style="text-align:center">Cualquiera puede publicar - Gratis - Sin registro</p><p id="contador" style="text-align:center">Cargando...</p></div>
-<div class="card"><b>🔎 Buscar</b><br><input id="buscador" placeholder="Buscar..." oninput="render()"><div id="filtros"></div></div>
+<div class="card"><b>🔎 [ BUSCAR ]</b><br><input id="buscador" placeholder="> Buscar grupo..." oninput="render()"><div id="filtros"></div></div>
 <div id="lista"></div>
 <div class="card" id="form"><h2>🚀 PUBLICAR MI LINK</h2>
-<label>Nombre del grupo</label><input id="nombre" placeholder="Nombre">
-<label>Categoría - toca una</label><div id="cats"></div>
-<label>Link de WhatsApp</label><input id="link" placeholder="https://chat.whatsapp.com/...">
-<label>Descripción</label><textarea id="desc" placeholder="¿De qué trata?"></textarea>
+<label>&gt; Nombre del grupo</label><input id="nombre" placeholder="Nombre">
+<label>&gt; Categoría - toca una</label><div id="cats"></div>
+<label>&gt; Link de WhatsApp</label><input id="link" placeholder="https://chat.whatsapp.com/...">
+<label>&gt; Descripción</label><textarea id="desc" placeholder="¿De qué trata?"></textarea>
 <button class="btn btn2" onclick="publicar()">✅ PUBLICAR GRUPO PARA TODOS</button><p id="msg"></p></div>
-<p style="text-align:center">© 2026 LINKS CELESTE STAR - BY CELESTE STAR</p>
+<p style="text-align:center;color:#00ff88;text-shadow:0 0 8px #00ff88">© 2026 LINKS CELESTE STAR - BY CELESTE STAR // 101010</p>
+</div>
 <script>
+// LLUVIA BINARIA NEON
+const cv=document.getElementById('matrix'),ctx=cv.getContext('2d');let W,H,cols,drops;
+function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;cols=Math.floor(W/16);drops=Array(cols).fill(0).map(()=>Math.random()*-50)}size();window.addEventListener('resize',size);
+setInterval(()=>{ctx.fillStyle='rgba(2,6,23,0.12)';ctx.fillRect(0,0,W,H);ctx.font='15px monospace';for(let i=0;i<cols;i++){let ch=Math.random()>0.5?'1':'0';ctx.fillStyle=Math.random()>0.92?'#ff2d95':'#00ff88';ctx.fillText(ch,i*16,drops[i]*16);if(drops[i]*16>H&&Math.random()>0.975)drops[i]=0;drops[i]++}},55);
 const DB="https://links-celeste-star-default-rtdb.firebaseio.com/grupos.json";
 const CATS=['Amistad','Música','Juegos','Anime','Películas','Ventas','Deportes','Estudio','Humor','Otros'];
 let sel='Amistad',filtro='Todos',grupos=[];
