@@ -21,8 +21,8 @@ input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #3341
 <body>
 <p>⭐ CELESTE STAR ⭐</p>
 <h1><span>LINKS</span><br><b>CELESTE</b> <i>STAR</i></h1>
-<p>Grupos VIP de WhatsApp - By CELESTE STAR</p>
-<div class="card"><button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">🚀 PUBLICAR MI LINK GRATIS</button><p style="text-align:center">Cualquiera puede publicar - Gratis - Sin registro</p><p id="contador" style="text-align:center"></p></div>
+<p>Grupos VIP de WhatsApp - PUBLICO - Todos ven lo de todos - By CELESTE STAR</p>
+<div class="card"><button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">🚀 PUBLICAR MI LINK GRATIS</button><p style="text-align:center">Cualquiera puede publicar - Gratis - Sin registro</p><p id="contador" style="text-align:center">Cargando...</p></div>
 <div class="card"><b>🔎 Buscar</b><br><input id="buscador" placeholder="Buscar..." oninput="render()"><div id="filtros"></div></div>
 <div id="lista"></div>
 <div class="card" id="form"><h2>🚀 PUBLICAR MI LINK</h2>
@@ -30,17 +30,18 @@ input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #3341
 <label>Categoría - toca una</label><div id="cats"></div>
 <label>Link de WhatsApp</label><input id="link" placeholder="https://chat.whatsapp.com/...">
 <label>Descripción</label><textarea id="desc" placeholder="¿De qué trata?"></textarea>
-<button class="btn btn2" onclick="publicar()">✅ PUBLICAR GRUPO</button><p id="msg"></p></div>
+<button class="btn btn2" onclick="publicar()">✅ PUBLICAR GRUPO PARA TODOS</button><p id="msg"></p></div>
 <p style="text-align:center">© 2026 LINKS CELESTE STAR - BY CELESTE STAR</p>
 <script>
+const DB="https://links-celeste-star-default-rtdb.firebaseio.com/grupos.json";
 const CATS=['Amistad','Música','Juegos','Anime','Películas','Ventas','Deportes','Estudio','Humor','Otros'];
-let sel='Amistad',filtro='Todos';
-let grupos=JSON.parse(localStorage.getItem('celeste_groups')||'[]');
+let sel='Amistad',filtro='Todos',grupos=[];
+async function cargar(){try{let r=await fetch(DB);let d=await r.json();grupos=d?Object.values(d).reverse():[];}catch(e){grupos=[]}render()}
 function drawCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<span class="chip ${c==sel?'on':''}" onclick="sel='${c}';drawCats()">${c} ${c==sel?'✓':''}</span>`).join('')}
 function drawF(){let a=['Todos',...CATS];document.getElementById('filtros').innerHTML=a.map(c=>`<span class="chip ${c==filtro?'on':''}" onclick="filtro='${c}';drawF();render()">${c}</span>`).join('')}
-function render(){let q=(document.getElementById('buscador').value||'').toLowerCase();let l=grupos.filter(g=>(filtro=='Todos'||g.cat==filtro)&&(g.nombre+g.desc+g.cat).toLowerCase().includes(q));document.getElementById('contador').innerText=l.length+' grupos - '+grupos.length+' publicados';document.getElementById('lista').innerHTML=l.length?l.map(g=>`<div class="group"><b>🆕 ${g.nombre}</b> [${g.cat}]<p>${g.desc||''}</p><a href="${g.link}" target="_blank"><button class="btn btn2">UNIRSE POR WHATSAPP</button></a></div>`).join(''):`<div class="card" style="text-align:center"><h3>AÚN NO HAY GRUPOS</h3><p>SÉ LA PRIMERA EN PUBLICAR EL TUYO</p></div>`}
-function publicar(){let n=document.getElementById('nombre').value.trim(),lk=document.getElementById('link').value.trim(),d=document.getElementById('desc').value.trim();if(!n||!lk){document.getElementById('msg').innerText='⚠️ Pon nombre y link';return}if(!lk.startsWith('http'))lk='https://'+lk;grupos.unshift({nombre:n,cat:sel,link:lk,desc:d});localStorage.setItem('celeste_groups',JSON.stringify(grupos));document.getElementById('msg').innerText='✅ ¡Publicado!';render()}
-drawCats();drawF();render();
+function render(){let q=(document.getElementById('buscador').value||'').toLowerCase();let l=grupos.filter(g=>(filtro=='Todos'||g.cat==filtro)&&(g.nombre+g.desc+g.cat).toLowerCase().includes(q));document.getElementById('contador').innerText=grupos.length+' grupos publicados por TODA la comunidad';document.getElementById('lista').innerHTML=l.length?l.map(g=>`<div class="group"><b>🆕 ${g.nombre}</b> [${g.cat}]<p>${g.desc||''}</p><a href="${g.link}" target="_blank"><button class="btn btn2">UNIRSE POR WHATSAPP</button></a></div>`).join(''):`<div class="card" style="text-align:center"><h3>AÚN NO HAY GRUPOS</h3><p>SÉ LA PRIMERA EN PUBLICAR EL TUYO</p></div>`}
+async function publicar(){let n=document.getElementById('nombre').value.trim(),lk=document.getElementById('link').value.trim(),d=document.getElementById('desc').value.trim();if(!n||!lk){document.getElementById('msg').innerText='⚠️ Pon nombre y link';return}if(!lk.startsWith('http'))lk='https://'+lk;document.getElementById('msg').innerText='⏳ Publicando para todos...';await fetch(DB,{method:'POST',body:JSON.stringify({nombre:n,cat:sel,link:lk,desc:d})});document.getElementById('msg').innerText='✅ ¡Publicado! Ya todos lo pueden ver.';await cargar();window.scrollTo({top:0,behavior:'smooth'})}
+drawCats();drawF();cargar();
 </script>
 </body>
 </html>
