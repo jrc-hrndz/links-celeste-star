@@ -1,31 +1,27 @@
 {
+  "id": "/links-celeste-star/",
   "name": "LINKS CELESTE STAR",
   "short_name": "CELESTE STAR",
   "description": "Grupos VIP de WhatsApp - By CELESTE STAR",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/links-celeste-star/",
+  "scope": "/links-celeste-star/",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#020617",
   "orientation": "portrait",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
