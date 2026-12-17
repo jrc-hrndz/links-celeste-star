@@ -6,6 +6,9 @@
 <title>LINKS CELESTE STAR</title>
 <meta property="og:title" content="LINKS CELESTE STAR">
 <meta property="og:description" content="Grupos VIP de WhatsApp - Publica tu link gratis. By CELESTE STAR">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#020617">
+<link rel="apple-touch-icon" href="file_00000000b8a081f5addf205ea1871c32.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Courier New',monospace;background-color:#020617;background-image:url('file_00000000b8a081f5addf205ea1871c32.png');background-size:cover;background-position:center;background-attachment:fixed;color:#e2ffec;padding:16px;overflow-x:hidden}
@@ -19,13 +22,13 @@ h1 i{color:#facc15;font-style:normal;text-shadow:0 0 12px #facc15}
 .sub{color:#a7f3d0;text-shadow:0 0 8px #00ff88;font-size:14px;font-weight:bold}
 .card{background:rgba(2,10,20,.88);border:1px solid #00ff88;border-radius:16px;padding:16px;margin:14px 0;color:#fff}
 .card b{color:#00ff88}
-.btn{background:#00ff88;color:#000;border:0;padding:14px;border-radius:12px;font-weight:900;width:100%;font-size:16px;box-shadow:0 0 20px #00ff88;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.btn{background:#00ff88;color:#000;border:0;padding:14px;border-radius:12px;font-weight:900;width:100%;font-size:16px;box-shadow:0 0 20px #00ff88;cursor:pointer;display:block;text-align:center;text-decoration:none;margin:8px 0}
 .btn2{background:#25D366;color:#fff;box-shadow:0 0 18px #25D366}
+.btnApp{background:#ff2d95;color:#fff;box-shadow:0 0 22px #ff2d95}
 input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #00ff88;background:#020617;color:#00ffcc;margin:6px 0 12px;font-family:'Courier New',monospace}
 .chip{display:inline-block;padding:9px 13px;border:1px solid #00ffcc;border-radius:999px;margin:4px;color:#c8fff0;background:rgba(0,0,0,.6);cursor:pointer}
 .chip.on{background:#00ff88;color:#000;font-weight:900}
 .group{border:1px solid #ff2d95;border-radius:14px;padding:14px;margin:10px 0;background:rgba(0,0,0,.88);color:#fff}
-.group b{color:#fff}
 .group p{color:#d1ffe6}
 label{color:#00ffcc;font-weight:bold}
 h2{color:#00ff88}
@@ -37,7 +40,12 @@ h2{color:#00ff88}
 <p class="top">⭐ [ CELESTE STAR ] ⭐ // ACCESO AUTORIZADO //</p>
 <h1><span>LINKS</span><br><b>CELESTE</b> <i>STAR</i></h1>
 <p class="sub">&gt; Grupos VIP de WhatsApp - PUBLICO - Todos ven lo de todos<br>&gt; By CELESTE STAR</p>
-<div class="card"><button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">🚀 PUBLICAR MI LINK GRATIS</button><p style="text-align:center">Cualquiera puede publicar - Gratis - Sin registro</p><p id="contador" style="text-align:center">Cargando...</p></div>
+<div class="card">
+<button class="btn btnApp" id="btnInstalar" style="display:none">📲 INSTALAR APP CELESTE STAR</button>
+<p id="instalarTxt" style="text-align:center;font-size:13px;color:#facc15">📲 Para instalar: toca los 3 puntitos de Chrome ⋮ y dale a "Instalar app" o "Agregar a pantalla principal"</p>
+<button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">🚀 PUBLICAR MI LINK GRATIS</button>
+<p style="text-align:center">Cualquiera puede publicar - Gratis - Sin registro</p>
+<p id="contador" style="text-align:center">Cargando...</p></div>
 <div class="card"><b>🔎 [ BUSCAR ]</b><br><input id="buscador" placeholder="> Buscar grupo..." oninput="render()"><div id="filtros"></div></div>
 <div id="lista"></div>
 <div class="card" id="form"><h2>🚀 PUBLICAR MI LINK</h2>
@@ -49,6 +57,10 @@ h2{color:#00ff88}
 <p style="text-align:center;color:#00ff88">© 2026 LINKS CELESTE STAR - BY CELESTE STAR</p>
 </div>
 <script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('btnInstalar').style.display='block';document.getElementById('instalarTxt').style.display='none';});
+document.getElementById('btnInstalar').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('btnInstalar').style.display='none';}};
 const cv=document.getElementById('matrix'),ctx=cv.getContext('2d');let W,H,cols,drops;
 function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;cols=Math.floor(W/16);drops=Array(cols).fill(0).map(()=>Math.random()*-50)}size();window.addEventListener('resize',size);
 setInterval(()=>{ctx.fillStyle='rgba(2,6,23,0.12)';ctx.fillRect(0,0,W,H);ctx.font='15px monospace';for(let i=0;i<cols;i++){let ch=Math.random()>0.5?'1':'0';ctx.fillStyle=Math.random()>0.92?'#ff2d95':'#00ff88';ctx.fillText(ch,i*16,drops[i]*16);if(drops[i]*16>H&&Math.random()>0.975)drops[i]=0;drops[i]++}},55);
